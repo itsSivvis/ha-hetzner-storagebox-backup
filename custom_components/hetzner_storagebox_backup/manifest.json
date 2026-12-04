@@ -1,0 +1,14 @@
+{
+  "domain": "hetzner_storagebox_backup",
+  "name": "Hetzner Storage Box Backup",
+  "after_dependencies": ["backup"],
+  "codeowners": ["@itsSivvis"],
+  "config_flow": true,
+  "documentation": "https://github.com/itsSivvis/ha-hetzner-storagebox-backup",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/itsSivvis/ha-hetzner-storagebox-backup/issues",
+  "loggers": ["asyncssh"],
+  "requirements": ["asyncssh>=2.14.0"],
+  "version": "0.1.0"
+}

@@ -1,0 +1,99 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hetzner Storage Box",
+        "description": "Encrypted Home Assistant backups on your Hetzner Storage Box via SFTP.",
+        "data": {
+          "host": "Host or Storage Box ID",
+          "username": "Username",
+          "password": "Password",
+          "private_key": "SSH private key (optional)",
+          "port": "Port",
+          "path": "Backup directory",
+          "encryption_passphrase": "Encryption passphrase"
+        },
+        "data_description": {
+          "host": "e.g. u123456 or u123456.your-storagebox.de (sub-accounts: u123456-sub1)",
+          "username": "Leave empty to derive it from the Storage Box ID",
+          "password": "Password or SSH key is required. Enable 'SSH support' for the Storage Box in the Hetzner Console.",
+          "private_key": "Unencrypted OpenSSH private key; the public key must be in .ssh/authorized_keys on the Storage Box",
+          "port": "Hetzner SFTP/SSH port is 23",
+          "path": "Relative to the Storage Box home directory; created if missing",
+          "encryption_passphrase": "At least 12 characters. Backups are encrypted with AES-256-GCM before they leave Home Assistant. WITHOUT THIS PASSPHRASE THE BACKUPS CANNOT BE RESTORED – store it in your password manager."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "Login as {username} failed. Enter a new password or SSH key.",
+        "data": {
+          "password": "Password",
+          "private_key": "SSH private key (optional)"
+        },
+        "data_description": {
+          "password": "Password or SSH key is required. Enable 'SSH support' for the Storage Box in the Hetzner Console.",
+          "private_key": "Unencrypted OpenSSH private key; the public key must be in .ssh/authorized_keys on the Storage Box"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure",
+        "description": "The encryption passphrase cannot be changed. The server host key is pinned again.",
+        "data": {
+          "host": "Host or Storage Box ID",
+          "username": "Username",
+          "password": "Password",
+          "private_key": "SSH private key (optional)",
+          "port": "Port",
+          "path": "Backup directory"
+        },
+        "data_description": {
+          "host": "e.g. u123456 or u123456.your-storagebox.de (sub-accounts: u123456-sub1)",
+          "username": "Leave empty to derive it from the Storage Box ID",
+          "password": "Password or SSH key is required. Enable 'SSH support' for the Storage Box in the Hetzner Console.",
+          "private_key": "Unencrypted OpenSSH private key; the public key must be in .ssh/authorized_keys on the Storage Box",
+          "port": "Hetzner SFTP/SSH port is 23",
+          "path": "Relative to the Storage Box home directory; created if missing"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect. Check host, port 23 and that SSH support is enabled for the Storage Box.",
+      "invalid_auth": "Authentication failed.",
+      "host_key_mismatch": "The server host key changed.",
+      "path_error": "Backup directory cannot be created or is not writable.",
+      "wrong_passphrase": "This directory contains backups encrypted with a different passphrase.",
+      "passphrase_too_short": "Passphrase must be at least 12 characters.",
+      "missing_credentials": "Enter a password or an SSH private key.",
+      "missing_username": "Enter a username.",
+      "unknown": "Unexpected error, see log."
+    },
+    "abort": {
+      "already_configured": "This Storage Box directory is already configured.",
+      "reauth_successful": "Re-authentication successful.",
+      "reconfigure_successful": "Reconfiguration successful.",
+      "wrong_storagebox": "Use a new entry for a different Storage Box or directory."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "used": {
+        "name": "Used space"
+      },
+      "free": {
+        "name": "Free space"
+      },
+      "total": {
+        "name": "Total space"
+      },
+      "usage_percent": {
+        "name": "Usage"
+      },
+      "backup_count": {
+        "name": "Backups"
+      },
+      "backup_size": {
+        "name": "Backup size"
+      }
+    }
+  }
+}

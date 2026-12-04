@@ -1,0 +1,99 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hetzner Storage Box",
+        "description": "Verschlüsselte Home-Assistant-Backups auf deiner Hetzner Storage Box per SFTP.",
+        "data": {
+          "host": "Host oder Storage-Box-ID",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "private_key": "SSH Private Key (optional)",
+          "port": "Port",
+          "path": "Backup-Verzeichnis",
+          "encryption_passphrase": "Verschlüsselungs-Passphrase"
+        },
+        "data_description": {
+          "host": "z. B. u123456 oder u123456.your-storagebox.de (Sub-Accounts: u123456-sub1)",
+          "username": "Leer lassen, um ihn aus der Storage-Box-ID abzuleiten",
+          "password": "Passwort oder SSH-Key ist nötig. In der Hetzner Console muss 'SSH-Support' für die Storage Box aktiviert sein.",
+          "private_key": "Unverschlüsselter OpenSSH Private Key; der Public Key muss in .ssh/authorized_keys der Storage Box liegen",
+          "port": "Der SFTP/SSH-Port von Hetzner ist 23",
+          "path": "Relativ zum Home-Verzeichnis der Storage Box; wird bei Bedarf angelegt",
+          "encryption_passphrase": "Mindestens 12 Zeichen. Backups werden mit AES-256-GCM verschlüsselt, bevor sie Home Assistant verlassen. OHNE DIESE PASSPHRASE SIND DIE BACKUPS NICHT WIEDERHERSTELLBAR – im Passwortmanager ablegen."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Anmeldung als {username} fehlgeschlagen. Neues Passwort oder neuen SSH-Key eingeben.",
+        "data": {
+          "password": "Passwort",
+          "private_key": "SSH Private Key (optional)"
+        },
+        "data_description": {
+          "password": "Passwort oder SSH-Key ist nötig. In der Hetzner Console muss 'SSH-Support' für die Storage Box aktiviert sein.",
+          "private_key": "Unverschlüsselter OpenSSH Private Key; der Public Key muss in .ssh/authorized_keys der Storage Box liegen"
+        }
+      },
+      "reconfigure": {
+        "title": "Neu konfigurieren",
+        "description": "Die Verschlüsselungs-Passphrase kann nicht geändert werden. Der Host-Key des Servers wird neu gespeichert.",
+        "data": {
+          "host": "Host oder Storage-Box-ID",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "private_key": "SSH Private Key (optional)",
+          "port": "Port",
+          "path": "Backup-Verzeichnis"
+        },
+        "data_description": {
+          "host": "z. B. u123456 oder u123456.your-storagebox.de (Sub-Accounts: u123456-sub1)",
+          "username": "Leer lassen, um ihn aus der Storage-Box-ID abzuleiten",
+          "password": "Passwort oder SSH-Key ist nötig. In der Hetzner Console muss 'SSH-Support' für die Storage Box aktiviert sein.",
+          "private_key": "Unverschlüsselter OpenSSH Private Key; der Public Key muss in .ssh/authorized_keys der Storage Box liegen",
+          "port": "Der SFTP/SSH-Port von Hetzner ist 23",
+          "path": "Relativ zum Home-Verzeichnis der Storage Box; wird bei Bedarf angelegt"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Host, Port 23 und aktivierten SSH-Support der Storage Box prüfen.",
+      "invalid_auth": "Anmeldung fehlgeschlagen.",
+      "host_key_mismatch": "Der Host-Key des Servers hat sich geändert.",
+      "path_error": "Backup-Verzeichnis kann nicht angelegt werden oder ist nicht beschreibbar.",
+      "wrong_passphrase": "Das Verzeichnis enthält Backups, die mit einer anderen Passphrase verschlüsselt sind.",
+      "passphrase_too_short": "Die Passphrase muss mindestens 12 Zeichen lang sein.",
+      "missing_credentials": "Passwort oder SSH Private Key eingeben.",
+      "missing_username": "Benutzernamen eingeben.",
+      "unknown": "Unerwarteter Fehler, siehe Log."
+    },
+    "abort": {
+      "already_configured": "Dieses Storage-Box-Verzeichnis ist bereits eingerichtet.",
+      "reauth_successful": "Erneute Anmeldung erfolgreich.",
+      "reconfigure_successful": "Neukonfiguration erfolgreich.",
+      "wrong_storagebox": "Für eine andere Storage Box oder ein anderes Verzeichnis einen neuen Eintrag anlegen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "used": {
+        "name": "Belegter Speicher"
+      },
+      "free": {
+        "name": "Freier Speicher"
+      },
+      "total": {
+        "name": "Gesamtspeicher"
+      },
+      "usage_percent": {
+        "name": "Auslastung"
+      },
+      "backup_count": {
+        "name": "Backups"
+      },
+      "backup_size": {
+        "name": "Backup-Größe"
+      }
+    }
+  }
+}
